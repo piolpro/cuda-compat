@@ -15,7 +15,12 @@ class CudaTests(unittest.TestCase):
         self.assertEqual(report["findings"][0]["rule"], "CC003")
 
     def test_cpu_torch_error(self):
-        self.assertFalse(assess(torch_version="2.5.1", torch_cuda=None)["ok"])
+        self.assertFalse(assess(torch_version="2.5.1", torch_cuda="cpu")["ok"])
+
+    def test_version_alone_is_not_evidence_of_cpu_build(self):
+        report = assess(torch_version="2.5.1")
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["findings"][0]["rule"], "CC007")
 
 if __name__ == "__main__":
     unittest.main()
