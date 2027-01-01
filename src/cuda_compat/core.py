@@ -59,7 +59,9 @@ def assess(driver=None, cuda=None, torch_version=None, torch_cuda=None):
             findings.append(finding("CC004", "warning", "no built-in minimum-driver data for CUDA {}.{}".format(cuda_v[0], cuda_v[1]), "Check NVIDIA's CUDA compatibility table for this exact release."))
         elif driver_v < minimum:
             findings.append(finding("CC003", "error", "driver {} is below the approximate minimum {} for CUDA {}.{}".format(".".join(map(str, driver_v)), ".".join(map(str, minimum)), cuda_v[0], cuda_v[1]), "Upgrade the NVIDIA driver or use an older CUDA-enabled framework build."))
-    if torch_version and not torch_cuda:
+    if torch_version and torch_cuda is None:
+        findings.append(finding("CC007", "info", "PyTorch build type is unknown; no CUDA build tag supplied"))
+    if torch_version and str(torch_cuda).lower() == "cpu":
         findings.append(finding("CC005", "error", "PyTorch appears to be a CPU-only build", "Install a CUDA-enabled PyTorch wheel for GPU inference."))
     if torch_cuda_v and cuda_v and torch_cuda_v[0] != cuda_v[0]:
         findings.append(finding("CC006", "warning", "PyTorch CUDA wheel major version differs from the system CUDA runtime", "This can still work when PyTorch bundles CUDA libraries, but verify with torch.cuda.is_available()."))

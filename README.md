@@ -33,6 +33,7 @@ python -m pip install -e .
 ```bash
 cuda-compat check --driver 560.35 --cuda 12.4 --torch-version 2.5.1 --torch-cuda cu124
 cuda-compat check --json report.json
+cuda-compat check --torch-version 2.5.1 --torch-cuda cpu
 ```
 
 ## Test
